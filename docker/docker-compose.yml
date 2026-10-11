@@ -1,12 +1,12 @@
 version: '3.8'
 
 services:
-  sfrp-llamacpp:
+  srfr-llamacpp:
     build:
       context: ..
       dockerfile: docker/Dockerfile.llamacpp
-    image: sfrp:llamacpp-cuda
-    container_name: sfrp-llamacpp
+    image: srfr:llamacpp-cuda
+    container_name: srfr-llamacpp
     ports:
       - "8080:8080"
     volumes:
@@ -15,9 +15,9 @@ services:
       - ~/.cache/llama.cpp:/root/.cache/llama.cpp  # Llama.cpp cache
     environment:
       # Set data directory for persistence
-      - SFRP_DATA_DIR=/data
+      - SRFR_DATA_DIR=/data
       # Enable Docker mode for nested containers (if needed)
-      - SFRP_LLAMACPP_DOCKER_ENABLED=false
+      - SRFR_LLAMACPP_DOCKER_ENABLED=false
     deploy:
       resources:
         reservations:
@@ -27,12 +27,12 @@ services:
               capabilities: [gpu]
     restart: unless-stopped
 
-  sfrp-vllm:
+  srfr-vllm:
     build:
       context: ..
       dockerfile: docker/Dockerfile.vllm
-    image: sfrp:vllm-cuda
-    container_name: sfrp-vllm
+    image: srfr:vllm-cuda
+    container_name: srfr-vllm
     ports:
       - "8081:8080"  # Use different port to avoid conflicts
     volumes:
@@ -41,9 +41,9 @@ services:
       - ~/.cache/huggingface:/root/.cache/huggingface  # HuggingFace cache
     environment:
       # Set data directory for persistence
-      - SFRP_DATA_DIR=/data
+      - SRFR_DATA_DIR=/data
       # Enable Docker mode for nested containers (if needed)
-      - SFRP_VLLM_DOCKER_ENABLED=false
+      - SRFR_VLLM_DOCKER_ENABLED=false
       # vLLM specific environment variables
       - CUDA_VISIBLE_DEVICES=all
     deploy:
