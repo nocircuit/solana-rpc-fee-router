@@ -6,8 +6,8 @@ import (
 )
 
 // VersionHandler godoc
-// @Summary Get sfrp version
-// @Description Returns the version of the sfrp command
+// @Summary Get srfr version
+// @Description Returns the version of the srfr command
 // @Tags System
 // @Security ApiKeyAuth
 // @Produces text/plain

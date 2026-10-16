@@ -2,7 +2,7 @@ package manager
 
 import (
 	"fmt"
-	"sfrp/pkg/instance"
+	"srfr/pkg/instance"
 	"sync"
 )
 

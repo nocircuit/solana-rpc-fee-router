@@ -3,9 +3,9 @@ package manager
 import (
 	"context"
 	"fmt"
-	"sfrp/pkg/backends"
-	"sfrp/pkg/instance"
-	"sfrp/pkg/validation"
+	"srfr/pkg/backends"
+	"srfr/pkg/instance"
+	"srfr/pkg/validation"
 	"log"
 	"slices"
 	"strings"

@@ -2,11 +2,11 @@ package manager_test
 
 import (
 	"fmt"
-	"sfrp/pkg/backends"
-	"sfrp/pkg/config"
-	"sfrp/pkg/database"
-	"sfrp/pkg/instance"
-	"sfrp/pkg/manager"
+	"srfr/pkg/backends"
+	"srfr/pkg/config"
+	"srfr/pkg/database"
+	"srfr/pkg/instance"
+	"srfr/pkg/manager"
 	"sync"
 	"testing"
 	"time"

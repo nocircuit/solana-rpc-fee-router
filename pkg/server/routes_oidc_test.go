@@ -5,8 +5,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"sfrp/pkg/auth"
-	"sfrp/pkg/config"
+	"srfr/pkg/auth"
+	"srfr/pkg/config"
 )
 
 // TestRoutesOIDCBypassManagementAuth verifies the router (not just the

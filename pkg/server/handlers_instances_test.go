@@ -10,10 +10,10 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"sfrp/pkg/config"
-	"sfrp/pkg/database"
-	"sfrp/pkg/manager"
-	"sfrp/pkg/server"
+	"srfr/pkg/config"
+	"srfr/pkg/database"
+	"srfr/pkg/manager"
+	"srfr/pkg/server"
 )
 
 // newInstancesTestRouter wires the instance endpoints to a real manager over

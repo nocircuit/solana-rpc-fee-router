@@ -5,7 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
-	"sfrp/pkg/instance"
+	"srfr/pkg/instance"
 	"log"
 	"time"
 )

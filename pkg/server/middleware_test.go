@@ -1,8 +1,8 @@
 package server_test
 
 import (
-	"sfrp/pkg/config"
-	"sfrp/pkg/server"
+	"srfr/pkg/config"
+	"srfr/pkg/server"
 	"net/http"
 	"net/http/httptest"
 	"strings"

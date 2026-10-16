@@ -3,8 +3,8 @@ package server
 import (
 	"encoding/json"
 	"fmt"
-	"sfrp/pkg/backends"
-	"sfrp/pkg/instance"
+	"srfr/pkg/backends"
+	"srfr/pkg/instance"
 	"net/http"
 	"os/exec"
 	"strings"

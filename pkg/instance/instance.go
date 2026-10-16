@@ -9,8 +9,8 @@ import (
 	"path/filepath"
 	"time"
 
-	"sfrp/pkg/backends"
-	"sfrp/pkg/config"
+	"srfr/pkg/backends"
+	"srfr/pkg/config"
 )
 
 // Instance represents a running instance of llama server

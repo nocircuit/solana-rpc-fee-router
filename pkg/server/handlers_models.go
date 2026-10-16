@@ -3,8 +3,8 @@ package server
 import (
 	"encoding/json"
 	"fmt"
-	"sfrp/pkg/config"
-	"sfrp/pkg/models"
+	"srfr/pkg/config"
+	"srfr/pkg/models"
 	"net/http"
 	"net/http/httputil"
 	"net/url"

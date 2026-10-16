@@ -3,8 +3,8 @@ package backends
 import (
 	"encoding/json"
 	"fmt"
-	"sfrp/pkg/config"
-	"sfrp/pkg/validation"
+	"srfr/pkg/config"
+	"srfr/pkg/validation"
 	"maps"
 	"strings"
 )

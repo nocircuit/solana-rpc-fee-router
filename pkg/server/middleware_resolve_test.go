@@ -3,9 +3,9 @@ package server
 import (
 	"context"
 	"errors"
-	"sfrp/pkg/auth"
-	"sfrp/pkg/config"
-	"sfrp/pkg/database"
+	"srfr/pkg/auth"
+	"srfr/pkg/config"
+	"srfr/pkg/database"
 	"testing"
 )
 

@@ -1,9 +1,9 @@
 package manager_test
 
 import (
-	"sfrp/pkg/backends"
-	"sfrp/pkg/instance"
-	"sfrp/pkg/manager"
+	"srfr/pkg/backends"
+	"srfr/pkg/instance"
+	"srfr/pkg/manager"
 	"sync"
 	"testing"
 	"time"

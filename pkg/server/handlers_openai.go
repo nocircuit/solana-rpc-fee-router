@@ -5,9 +5,9 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
-	"sfrp/pkg/backends"
-	"sfrp/pkg/instance"
-	"sfrp/pkg/validation"
+	"srfr/pkg/backends"
+	"srfr/pkg/instance"
+	"srfr/pkg/validation"
 	"log"
 	"net/http"
 	"strings"
@@ -124,7 +124,7 @@ func (h *Handler) OpenAIListInstances() http.HandlerFunc {
 				ID:      inst.Name,
 				Object:  "model",
 				Created: inst.Created,
-				OwnedBy: "sfrp",
+				OwnedBy: "srfr",
 			})
 		}
 

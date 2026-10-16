@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"sfrp/pkg/config"
+	"srfr/pkg/config"
 )
 
 // fakeIdP is a minimal OpenID Connect provider: discovery, a JWKS endpoint,
@@ -35,7 +35,7 @@ func newFakeIdP(t *testing.T) *fakeIdP {
 		t.Fatalf("generating signing key: %v", err)
 	}
 
-	idp := &fakeIdP{key: key, clientID: "sfrp-test"}
+	idp := &fakeIdP{key: key, clientID: "srfr-test"}
 	mux := http.NewServeMux()
 
 	mux.HandleFunc("/.well-known/openid-configuration", func(w http.ResponseWriter, _ *http.Request) {
@@ -67,7 +67,7 @@ func newFakeIdP(t *testing.T) *fakeIdP {
 			"sub":    "user-1",
 			"name":   "Alice",
 			"email":  "alice@example.com",
-			"groups": []string{"sfrp-admins"},
+			"groups": []string{"srfr-admins"},
 			"exp":    time.Now().Add(time.Hour).Unix(),
 			"iat":    time.Now().Unix(),
 			"nonce":  idp.nonce,
@@ -159,7 +159,7 @@ func TestOIDCFlowWithFakeIdP(t *testing.T) {
 			ClientSecret:  "test-secret",
 			Scopes:        []string{"openid", "profile", "email"},
 			GroupsClaim:   "groups",
-			AllowedGroups: []string{"sfrp-admins"},
+			AllowedGroups: []string{"srfr-admins"},
 			SessionTTL:    time.Hour,
 		}})
 		if err != nil {

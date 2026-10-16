@@ -8,8 +8,8 @@ import (
 	"github.com/go-chi/cors"
 	httpSwagger "github.com/swaggo/http-swagger"
 
-	_ "sfrp/docs"
-	"sfrp/webui"
+	_ "srfr/docs"
+	"srfr/webui"
 )
 
 func SetupRouter(handler *Handler) *chi.Mux {

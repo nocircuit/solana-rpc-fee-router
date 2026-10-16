@@ -2,7 +2,7 @@ package database
 
 import (
 	"context"
-	"sfrp/pkg/auth"
+	"srfr/pkg/auth"
 	"testing"
 	"time"
 )

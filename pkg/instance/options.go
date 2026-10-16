@@ -3,9 +3,9 @@ package instance
 import (
 	"encoding/json"
 	"fmt"
-	"sfrp/pkg/backends"
-	"sfrp/pkg/config"
-	"sfrp/pkg/validation"
+	"srfr/pkg/backends"
+	"srfr/pkg/config"
+	"srfr/pkg/validation"
 	"log"
 	"maps"
 	"slices"

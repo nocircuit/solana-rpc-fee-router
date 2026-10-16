@@ -1,8 +1,8 @@
 package instance
 
 import (
-	"sfrp/pkg/backends"
-	"sfrp/pkg/config"
+	"srfr/pkg/backends"
+	"srfr/pkg/config"
 	"net"
 	"net/http"
 	"net/http/httptest"
