@@ -62,7 +62,7 @@ describe('NodesList', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     window.sessionStorage.setItem(
-      'sfrp_management_key',
+      'srfr_management_key',
       'test-api-key-123',
     );
     global.fetch = vi.fn(() =>

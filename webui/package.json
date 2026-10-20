@@ -1,7 +1,7 @@
 {
-  "name": "sfrp-ui",
+  "name": "srfr-ui",
   "version": "0.0.0",
-  "description": "SFRP UI",
+  "description": "SRFR UI",
   "license": "MIT",
   "author": "Matus Namesny",
   "type": "module",
