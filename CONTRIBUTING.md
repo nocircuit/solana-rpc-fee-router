@@ -1,6 +1,6 @@
-# Contributing to SFRP
+# Contributing to SRFR
 
-Thank you for considering contributing to SFRP! This document outlines the development setup and contribution process.
+Thank you for considering contributing to SRFR! This document outlines the development setup and contribution process.
 
 ## Development Setup
 
@@ -14,8 +14,8 @@ Thank you for considering contributing to SFRP! This document outlines the devel
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/lordmathis/sfrp.git
-   cd sfrp
+   git clone https://github.com/lordmathis/srfr.git
+   cd srfr
    ```
 
 2. **Install dependencies**
@@ -68,7 +68,7 @@ All the following must pass:
    go test ./... -v
    go test -race ./... -v
    go fmt ./... && go vet ./...
-   go build -o sfrp ./cmd/server
+   go build -o srfr ./cmd/server
    ```
 
 2. **Frontend**
@@ -179,8 +179,8 @@ Documentation is automatically built and deployed to GitHub Pages when changes a
 
 ## Getting Help
 
-- Check existing [issues](https://github.com/lordmathis/sfrp/issues)
+- Check existing [issues](https://github.com/lordmathis/srfr/issues)
 - Review the [README.md](README.md) for usage documentation  
 - Look at existing code for patterns and conventions
 
-Thank you for contributing to SFRP!
+Thank you for contributing to SRFR!
