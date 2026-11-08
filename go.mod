@@ -1,4 +1,4 @@
-module sfrp
+module srfr
 
 go 1.26.0
 
