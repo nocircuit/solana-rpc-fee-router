@@ -8,8 +8,8 @@ import (
 
 	"github.com/go-chi/chi/v5"
 
-	"sfrp/pkg/config"
-	"sfrp/pkg/server"
+	"srfr/pkg/config"
+	"srfr/pkg/server"
 )
 
 func newNodesTestHandler(t *testing.T, nodes map[string]config.NodeConfig, localNode string) http.Handler {

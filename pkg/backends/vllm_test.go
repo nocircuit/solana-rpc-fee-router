@@ -1,8 +1,8 @@
 package backends_test
 
 import (
-	"sfrp/pkg/backends"
-	"sfrp/pkg/testutil"
+	"srfr/pkg/backends"
+	"srfr/pkg/testutil"
 	"testing"
 )
 

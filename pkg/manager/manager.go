@@ -3,9 +3,9 @@ package manager
 import (
 	"context"
 	"fmt"
-	"sfrp/pkg/config"
-	"sfrp/pkg/database"
-	"sfrp/pkg/instance"
+	"srfr/pkg/config"
+	"srfr/pkg/database"
+	"srfr/pkg/instance"
 	"log"
 	"sort"
 	"sync"

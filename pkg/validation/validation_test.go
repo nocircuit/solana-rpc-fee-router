@@ -1,8 +1,8 @@
 package validation_test
 
 import (
-	"sfrp/pkg/backends"
-	"sfrp/pkg/validation"
+	"srfr/pkg/backends"
+	"srfr/pkg/validation"
 	"strings"
 	"testing"
 )

@@ -79,7 +79,7 @@ func getDefaultConfig(dataDir string) AppConfig {
 			LogRotationCompress:  false,
 		},
 		Database: DatabaseConfig{
-			Path:               "", // Will be set to data_dir/sfrp.db if empty
+			Path:               "", // Will be set to data_dir/srfr.db if empty
 			MaxOpenConnections: 25,
 			MaxIdleConnections: 5,
 			ConnMaxLifetime:    5 * time.Minute,
@@ -123,26 +123,26 @@ func getDefaultDataDir() string {
 	case "windows":
 		// Try PROGRAMDATA first (system-wide), fallback to LOCALAPPDATA (user)
 		if programData := os.Getenv("PROGRAMDATA"); programData != "" {
-			return filepath.Join(programData, "sfrp")
+			return filepath.Join(programData, "srfr")
 		}
 		if localAppData := os.Getenv("LOCALAPPDATA"); localAppData != "" {
-			return filepath.Join(localAppData, "sfrp")
+			return filepath.Join(localAppData, "srfr")
 		}
-		return "C:\\ProgramData\\sfrp" // Final fallback
+		return "C:\\ProgramData\\srfr" // Final fallback
 
 	case "darwin":
 		// For macOS, use user's Application Support directory
 		if homeDir, _ := os.UserHomeDir(); homeDir != "" {
-			return filepath.Join(homeDir, "Library", "Application Support", "sfrp")
+			return filepath.Join(homeDir, "Library", "Application Support", "srfr")
 		}
-		return "/usr/local/var/sfrp" // Fallback
+		return "/usr/local/var/srfr" // Fallback
 
 	default:
 		// Linux and other Unix-like systems
 		if homeDir, _ := os.UserHomeDir(); homeDir != "" {
-			return filepath.Join(homeDir, ".local", "share", "sfrp")
+			return filepath.Join(homeDir, ".local", "share", "srfr")
 		}
-		return "/var/lib/sfrp" // Final fallback
+		return "/var/lib/srfr" // Final fallback
 	}
 }
 
@@ -153,34 +153,34 @@ func getPlatformConfigDirs() []string {
 	case "windows":
 		var dirs []string
 		if appData := os.Getenv("APPDATA"); appData != "" {
-			dirs = append(dirs, filepath.Join(appData, "sfrp"))
+			dirs = append(dirs, filepath.Join(appData, "srfr"))
 		} else if homeDir != "" {
-			dirs = append(dirs, filepath.Join(homeDir, "sfrp"))
+			dirs = append(dirs, filepath.Join(homeDir, "srfr"))
 		}
 		if programData := os.Getenv("PROGRAMDATA"); programData != "" {
-			dirs = append(dirs, filepath.Join(programData, "sfrp"))
+			dirs = append(dirs, filepath.Join(programData, "srfr"))
 		}
 		return dirs
 	case "darwin":
 		var dirs []string
 		if homeDir != "" {
-			dirs = append(dirs, filepath.Join(homeDir, "Library", "Application Support", "sfrp"))
+			dirs = append(dirs, filepath.Join(homeDir, "Library", "Application Support", "srfr"))
 		}
-		dirs = append(dirs, "/Library/Application Support/sfrp")
+		dirs = append(dirs, "/Library/Application Support/srfr")
 		return dirs
 	default:
 		var dirs []string
 		if homeDir != "" {
-			dirs = append(dirs, filepath.Join(homeDir, ".config", "sfrp"))
+			dirs = append(dirs, filepath.Join(homeDir, ".config", "srfr"))
 		}
-		dirs = append(dirs, "/etc/sfrp")
+		dirs = append(dirs, "/etc/srfr")
 		return dirs
 	}
 }
 
 func getDefaultConfigLocations() []string {
 	var locations []string
-	locations = append(locations, "sfrp.yaml")
+	locations = append(locations, "srfr.yaml")
 	locations = append(locations, "config.yaml")
 
 	for _, dir := range getPlatformConfigDirs() {

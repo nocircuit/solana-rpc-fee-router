@@ -4,7 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
-	"sfrp/pkg/auth"
+	"srfr/pkg/auth"
 )
 
 // GetPermissions retrieves all permissions for a key

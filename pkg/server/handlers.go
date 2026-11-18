@@ -4,12 +4,12 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"sfrp/pkg/config"
-	"sfrp/pkg/database"
-	"sfrp/pkg/instance"
-	"sfrp/pkg/manager"
-	"sfrp/pkg/models"
-	"sfrp/pkg/validation"
+	"srfr/pkg/config"
+	"srfr/pkg/database"
+	"srfr/pkg/instance"
+	"srfr/pkg/manager"
+	"srfr/pkg/models"
+	"srfr/pkg/validation"
 	"log"
 	"net/http"
 	"sync"
@@ -62,7 +62,7 @@ func writeText(w http.ResponseWriter, status int, data string) {
 	}
 }
 
-// Handler provides HTTP handlers for the sfrp server API
+// Handler provides HTTP handlers for the srfr server API
 type Handler struct {
 	InstanceManager manager.InstanceManager
 	modelManager    *models.Manager

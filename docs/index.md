@@ -1,10 +1,10 @@
-# SFRP Documentation
+# SRFR Documentation
 
-Welcome to the SFRP documentation!  
+Welcome to the SRFR documentation!  
 
 ![Dashboard Screenshot](images/dashboard.png)
 
-## What is SFRP?
+## What is SRFR?
 
 **{{HEADLINE}}**
 
@@ -14,9 +14,9 @@ Welcome to the SFRP documentation!
 
 ## Quick Links
 
-- [Installation Guide](installation.md) - Get SFRP up and running
+- [Installation Guide](installation.md) - Get SRFR up and running
 - [Configuration Guide](configuration.md) - Detailed configuration options
-- [Quick Start](quick-start.md) - Your first steps with SFRP
+- [Quick Start](quick-start.md) - Your first steps with SRFR
 - [Authentication](authentication.md) - API keys, permissions, and SSO login
 - [Managing Instances](managing-instances.md) - Instance lifecycle management
 - [Managing Models](managing-models.md) - Download and manage models from HuggingFace
@@ -29,9 +29,9 @@ Welcome to the SFRP documentation!
 If you need help or have questions:
 
 - Check the [Troubleshooting](troubleshooting.md) guide
-- Visit the [GitHub repository](https://github.com/lordmathis/sfrp)
+- Visit the [GitHub repository](https://github.com/lordmathis/srfr)
 - Review the [Configuration Guide](configuration.md) for advanced settings
 
 ## License
 
-MIT License - see the [LICENSE](https://github.com/lordmathis/sfrp/blob/main/LICENSE) file.
+MIT License - see the [LICENSE](https://github.com/lordmathis/srfr/blob/main/LICENSE) file.

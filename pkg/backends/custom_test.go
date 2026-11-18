@@ -2,8 +2,8 @@ package backends_test
 
 import (
 	"encoding/json"
-	"sfrp/pkg/backends"
-	"sfrp/pkg/config"
+	"srfr/pkg/backends"
+	"srfr/pkg/config"
 	"reflect"
 	"testing"
 )

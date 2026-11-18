@@ -2,7 +2,7 @@ package backends
 
 import (
 	"fmt"
-	"sfrp/pkg/config"
+	"srfr/pkg/config"
 	"reflect"
 	"strconv"
 	"strings"

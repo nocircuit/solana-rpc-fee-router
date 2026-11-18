@@ -30,7 +30,7 @@ interface AuthProviderProps {
   children: ReactNode
 }
 
-const AUTH_STORAGE_KEY = 'sfrp_management_key'
+const AUTH_STORAGE_KEY = 'srfr_management_key'
 
 // Error codes the OIDC callback redirects back with (?auth_error=<code>);
 // mapped to messages shown in the login dialog.
@@ -137,8 +137,8 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
       setAuthMethod(null)
       setIsAuthenticated(false)
     }
-    window.addEventListener('sfrp:unauthorized', onUnauthorized)
-    return () => window.removeEventListener('sfrp:unauthorized', onUnauthorized)
+    window.addEventListener('srfr:unauthorized', onUnauthorized)
+    return () => window.removeEventListener('srfr:unauthorized', onUnauthorized)
   }, [])
 
   const login = useCallback(async (key: string) => {

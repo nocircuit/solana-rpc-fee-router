@@ -1,12 +1,12 @@
 # Configuration
 
-sfrp can be configured via configuration files or environment variables. Configuration is loaded in the following order of precedence:
+srfr can be configured via configuration files or environment variables. Configuration is loaded in the following order of precedence:
 
 ```
-Defaults < .env file < Configuration file (with env var expansion) < SFRP_* environment variables
+Defaults < .env file < Configuration file (with env var expansion) < SRFR_* environment variables
 ```
 
-sfrp works out of the box with sensible defaults, but you can customize the behavior to suit your needs.
+srfr works out of the box with sensible defaults, but you can customize the behavior to suit your needs.
 
 ## Default Configuration
 
@@ -49,7 +49,7 @@ backends:
     environment: {}              # Environment variables for the backend process
     response_headers: {}         # Additional response headers to send with responses
 
-data_dir: ~/.local/share/sfrp  # Main data directory (database, instances, logs), default varies by OS
+data_dir: ~/.local/share/srfr  # Main data directory (database, instances, logs), default varies by OS
 
 instances:
   port_range: [8000, 9000]         # Port range for instances
@@ -69,7 +69,7 @@ instances:
   group_limits: {}                 # Per-group running instance limits (e.g., {large: 1, small: 3})
 
 database:
-  path: data_dir/sfrp.db              # Database file path
+  path: data_dir/srfr.db              # Database file path
   max_open_connections: 25       # Maximum open database connections
   max_idle_connections: 5        # Maximum idle database connections
   connection_max_lifetime: 5m    # Connection max lifetime
@@ -91,22 +91,22 @@ nodes:                           # Node configuration for multi-node deployment
 Configuration files are searched in the following locations (in order of precedence, first found is used):
 
 **Linux:**  
-- `./sfrp.yaml` or `./config.yaml` (current directory)  
-- `$HOME/.config/sfrp/config.yaml`  
-- `/etc/sfrp/config.yaml`  
+- `./srfr.yaml` or `./config.yaml` (current directory)  
+- `$HOME/.config/srfr/config.yaml`  
+- `/etc/srfr/config.yaml`  
 
 **macOS:**  
-- `./sfrp.yaml` or `./config.yaml` (current directory)  
-- `$HOME/Library/Application Support/sfrp/config.yaml`  
-- `/Library/Application Support/sfrp/config.yaml`  
+- `./srfr.yaml` or `./config.yaml` (current directory)  
+- `$HOME/Library/Application Support/srfr/config.yaml`  
+- `/Library/Application Support/srfr/config.yaml`  
 
 **Windows:**  
-- `./sfrp.yaml` or `./config.yaml` (current directory)  
-- `%APPDATA%\sfrp\config.yaml`  
-- `%USERPROFILE%\sfrp\config.yaml`  
-- `%PROGRAMDATA%\sfrp\config.yaml`  
+- `./srfr.yaml` or `./config.yaml` (current directory)  
+- `%APPDATA%\srfr\config.yaml`  
+- `%USERPROFILE%\srfr\config.yaml`  
+- `%PROGRAMDATA%\srfr\config.yaml`  
 
-You can specify the path to config file with `SFRP_CONFIG_PATH` environment variable.
+You can specify the path to config file with `SRFR_CONFIG_PATH` environment variable.
 
 ### Environment Variable Expansion
 
@@ -146,10 +146,10 @@ server:
 ```
 
 **Environment Variables:**
-- `SFRP_HOST` - Server host
-- `SFRP_PORT` - Server port
-- `SFRP_ALLOWED_ORIGINS` - Comma-separated CORS origins
-- `SFRP_ENABLE_SWAGGER` - Enable Swagger UI (true/false)
+- `SRFR_HOST` - Server host
+- `SRFR_PORT` - Server port
+- `SRFR_ALLOWED_ORIGINS` - Comma-separated CORS origins
+- `SRFR_ENABLE_SWAGGER` - Enable Swagger UI (true/false)
 
 ### Backend Configuration
 ```yaml
@@ -198,35 +198,35 @@ backends:
   - `args`: Additional arguments passed to `docker run`
   - `environment`: Environment variables for the container (optional)
 
-> If sfrp is behind an NGINX proxy, `X-Accel-Buffering: no` response header may be required for NGINX to properly stream the responses without buffering.
+> If srfr is behind an NGINX proxy, `X-Accel-Buffering: no` response header may be required for NGINX to properly stream the responses without buffering.
 
 **Environment Variables:**
 
 **LlamaCpp Backend:**
-- `SFRP_LLAMACPP_COMMAND` - LlamaCpp executable command
-- `SFRP_LLAMACPP_ARGS` - Space-separated default arguments
-- `SFRP_LLAMACPP_ENV` - Environment variables in format "KEY1=value1,KEY2=value2"
-- `SFRP_LLAMACPP_DOCKER_ENABLED` - Enable Docker runtime (true/false)
-- `SFRP_LLAMACPP_DOCKER_IMAGE` - Docker image to use
-- `SFRP_LLAMACPP_DOCKER_ARGS` - Space-separated Docker arguments
-- `SFRP_LLAMACPP_DOCKER_ENV` - Docker environment variables in format "KEY1=value1,KEY2=value2"
-- `SFRP_LLAMACPP_RESPONSE_HEADERS` - Response headers in format "KEY1=value1;KEY2=value2"
+- `SRFR_LLAMACPP_COMMAND` - LlamaCpp executable command
+- `SRFR_LLAMACPP_ARGS` - Space-separated default arguments
+- `SRFR_LLAMACPP_ENV` - Environment variables in format "KEY1=value1,KEY2=value2"
+- `SRFR_LLAMACPP_DOCKER_ENABLED` - Enable Docker runtime (true/false)
+- `SRFR_LLAMACPP_DOCKER_IMAGE` - Docker image to use
+- `SRFR_LLAMACPP_DOCKER_ARGS` - Space-separated Docker arguments
+- `SRFR_LLAMACPP_DOCKER_ENV` - Docker environment variables in format "KEY1=value1,KEY2=value2"
+- `SRFR_LLAMACPP_RESPONSE_HEADERS` - Response headers in format "KEY1=value1;KEY2=value2"
 
 **VLLM Backend:**
-- `SFRP_VLLM_COMMAND` - VLLM executable command
-- `SFRP_VLLM_ARGS` - Space-separated default arguments
-- `SFRP_VLLM_ENV` - Environment variables in format "KEY1=value1,KEY2=value2"
-- `SFRP_VLLM_DOCKER_ENABLED` - Enable Docker runtime (true/false)
-- `SFRP_VLLM_DOCKER_IMAGE` - Docker image to use
-- `SFRP_VLLM_DOCKER_ARGS` - Space-separated Docker arguments
-- `SFRP_VLLM_DOCKER_ENV` - Docker environment variables in format "KEY1=value1,KEY2=value2"
-- `SFRP_VLLM_RESPONSE_HEADERS` - Response headers in format "KEY1=value1;KEY2=value2"
+- `SRFR_VLLM_COMMAND` - VLLM executable command
+- `SRFR_VLLM_ARGS` - Space-separated default arguments
+- `SRFR_VLLM_ENV` - Environment variables in format "KEY1=value1,KEY2=value2"
+- `SRFR_VLLM_DOCKER_ENABLED` - Enable Docker runtime (true/false)
+- `SRFR_VLLM_DOCKER_IMAGE` - Docker image to use
+- `SRFR_VLLM_DOCKER_ARGS` - Space-separated Docker arguments
+- `SRFR_VLLM_DOCKER_ENV` - Docker environment variables in format "KEY1=value1,KEY2=value2"
+- `SRFR_VLLM_RESPONSE_HEADERS` - Response headers in format "KEY1=value1;KEY2=value2"
 
 **MLX Backend:**
-- `SFRP_MLX_COMMAND` - MLX executable command
-- `SFRP_MLX_ARGS` - Space-separated default arguments
-- `SFRP_MLX_ENV` - Environment variables in format "KEY1=value1,KEY2=value2"
-- `SFRP_MLX_RESPONSE_HEADERS` - Response headers in format "KEY1=value1;KEY2=value2"
+- `SRFR_MLX_COMMAND` - MLX executable command
+- `SRFR_MLX_ARGS` - Space-separated default arguments
+- `SRFR_MLX_ENV` - Environment variables in format "KEY1=value1,KEY2=value2"
+- `SRFR_MLX_RESPONSE_HEADERS` - Response headers in format "KEY1=value1;KEY2=value2"
 
 ### Custom Backends
 
@@ -251,16 +251,16 @@ backends:
 ### Data Directory Configuration
 
 ```yaml
-data_dir: "~/.local/share/sfrp"  # Main data directory for database, instances, and logs (default varies by OS)
+data_dir: "~/.local/share/srfr"  # Main data directory for database, instances, and logs (default varies by OS)
 ```
 
 **Environment Variables:**
-- `SFRP_DATA_DIRECTORY` - Main data directory path
+- `SRFR_DATA_DIRECTORY` - Main data directory path
 
 **Default Data Directory by Platform:**
-- **Linux**: `~/.local/share/sfrp`
-- **macOS**: `~/Library/Application Support/sfrp`
-- **Windows**: `%LOCALAPPDATA%\sfrp` or `%PROGRAMDATA%\sfrp`
+- **Linux**: `~/.local/share/srfr`
+- **macOS**: `~/Library/Application Support/srfr`
+- **Windows**: `%LOCALAPPDATA%\srfr` or `%PROGRAMDATA%\srfr`
 
 ### Instance Configuration
 
@@ -287,44 +287,44 @@ instances:
 ```
 
 **Environment Variables:**
-- `SFRP_INSTANCE_PORT_RANGE` - Port range (format: "8000-9000" or "8000,9000")
-- `SFRP_INSTANCES_DIR` - Instance configs directory path
-- `SFRP_LOGS_DIR` - Log directory path
-- `SFRP_AUTO_CREATE_DATA_DIR` - Auto-create data/config/logs directories (true/false)
-- `SFRP_MAX_INSTANCES` - Maximum number of instances  
-- `SFRP_MAX_RUNNING_INSTANCES` - Maximum number of running instances
-- `SFRP_ENABLE_LRU_EVICTION` - Enable LRU eviction for idle instances
-- `SFRP_DEFAULT_IDLE_TIMEOUT` - Default idle timeout in minutes (0 = no timeout)
-- `SFRP_DEFAULT_AUTO_RESTART` - Default auto-restart setting (true/false)  
-- `SFRP_DEFAULT_MAX_RESTARTS` - Default maximum restarts  
-- `SFRP_DEFAULT_RESTART_DELAY` - Default restart delay in seconds  
-- `SFRP_DEFAULT_ON_DEMAND_START` - Default on-demand start setting (true/false)  
-- `SFRP_ON_DEMAND_START_TIMEOUT` - Default on-demand start timeout in seconds
-- `SFRP_TIMEOUT_CHECK_INTERVAL` - Default instance timeout check interval in minutes
-- `SFRP_GROUP_LIMITS` - Per-group running instance limits (format: "group1=2,group2=1")
-- `SFRP_LOG_ROTATION_ENABLED` - Enable log rotation (true/false)
-- `SFRP_LOG_ROTATION_MAX_SIZE` - Max log file size in MB
-- `SFRP_LOG_ROTATION_COMPRESS` - Compress rotated logs (true/false)
+- `SRFR_INSTANCE_PORT_RANGE` - Port range (format: "8000-9000" or "8000,9000")
+- `SRFR_INSTANCES_DIR` - Instance configs directory path
+- `SRFR_LOGS_DIR` - Log directory path
+- `SRFR_AUTO_CREATE_DATA_DIR` - Auto-create data/config/logs directories (true/false)
+- `SRFR_MAX_INSTANCES` - Maximum number of instances  
+- `SRFR_MAX_RUNNING_INSTANCES` - Maximum number of running instances
+- `SRFR_ENABLE_LRU_EVICTION` - Enable LRU eviction for idle instances
+- `SRFR_DEFAULT_IDLE_TIMEOUT` - Default idle timeout in minutes (0 = no timeout)
+- `SRFR_DEFAULT_AUTO_RESTART` - Default auto-restart setting (true/false)  
+- `SRFR_DEFAULT_MAX_RESTARTS` - Default maximum restarts  
+- `SRFR_DEFAULT_RESTART_DELAY` - Default restart delay in seconds  
+- `SRFR_DEFAULT_ON_DEMAND_START` - Default on-demand start setting (true/false)  
+- `SRFR_ON_DEMAND_START_TIMEOUT` - Default on-demand start timeout in seconds
+- `SRFR_TIMEOUT_CHECK_INTERVAL` - Default instance timeout check interval in minutes
+- `SRFR_GROUP_LIMITS` - Per-group running instance limits (format: "group1=2,group2=1")
+- `SRFR_LOG_ROTATION_ENABLED` - Enable log rotation (true/false)
+- `SRFR_LOG_ROTATION_MAX_SIZE` - Max log file size in MB
+- `SRFR_LOG_ROTATION_COMPRESS` - Compress rotated logs (true/false)
 
 ### Database Configuration
 
 ```yaml
 database:
-  path: "sfrp.db"              # Database file path, default: data_dir/sfrp.db
+  path: "srfr.db"              # Database file path, default: data_dir/srfr.db
   max_open_connections: 25         # Maximum open database connections (default: 25)
   max_idle_connections: 5          # Maximum idle database connections (default: 5)
   connection_max_lifetime: 5m      # Connection max lifetime (default: 5m)
 ```
 
 **Environment Variables:**
-- `SFRP_DATABASE_PATH` - Database file path (relative to data_dir or absolute)
-- `SFRP_DATABASE_MAX_OPEN_CONNECTIONS` - Maximum open database connections
-- `SFRP_DATABASE_MAX_IDLE_CONNECTIONS` - Maximum idle database connections
-- `SFRP_DATABASE_CONN_MAX_LIFETIME` - Connection max lifetime (e.g., "5m", "1h")
+- `SRFR_DATABASE_PATH` - Database file path (relative to data_dir or absolute)
+- `SRFR_DATABASE_MAX_OPEN_CONNECTIONS` - Maximum open database connections
+- `SRFR_DATABASE_MAX_IDLE_CONNECTIONS` - Maximum idle database connections
+- `SRFR_DATABASE_CONN_MAX_LIFETIME` - Connection max lifetime (e.g., "5m", "1h")
 
 ### Authentication Configuration
 
-sfrp supports three authentication mechanisms:
+srfr supports three authentication mechanisms:
 
 - **Management API Keys**: For accessing the web UI and management API (creating/managing instances). These can be configured in the config file or via environment variables.
 - **Inference API Keys**: For accessing the OpenAI-compatible inference endpoints. These are managed via the web UI (Settings → API Keys) and stored in the database.
@@ -342,9 +342,9 @@ auth:
 Inference API keys are created and managed via the web UI or management API
 
 **Environment Variables:**
-- `SFRP_REQUIRE_INFERENCE_AUTH` - Require auth for OpenAI endpoints (true/false)
-- `SFRP_REQUIRE_MANAGEMENT_AUTH` - Require auth for management endpoints (true/false)
-- `SFRP_MANAGEMENT_KEYS` - Comma-separated management API keys
+- `SRFR_REQUIRE_INFERENCE_AUTH` - Require auth for OpenAI endpoints (true/false)
+- `SRFR_REQUIRE_MANAGEMENT_AUTH` - Require auth for management endpoints (true/false)
+- `SRFR_MANAGEMENT_KEYS` - Comma-separated management API keys
 
 #### OIDC / SSO Login
 
@@ -353,8 +353,8 @@ The web UI can authenticate users through an OpenID Connect provider (Authentik,
 ```yaml
 auth:
   oidc:
-    issuer_url: "https://authentik.example.com/application/o/sfrp/"  # IdP issuer URL
-    client_id: "sfrp"                  # OAuth2 client ID registered with the IdP
+    issuer_url: "https://authentik.example.com/application/o/srfr/"  # IdP issuer URL
+    client_id: "srfr"                  # OAuth2 client ID registered with the IdP
     client_secret: "your-client-secret"    # OAuth2 client secret
     # redirect_url: ""                     # Optional; derived from the request when empty
     # scopes: [openid, profile, email]     # Default scopes
@@ -365,21 +365,21 @@ auth:
 ```
 
 **Environment Variables:**
-- `SFRP_AUTH_OIDC_ISSUER_URL` - IdP issuer URL
-- `SFRP_AUTH_OIDC_CLIENT_ID` - OAuth2 client ID
-- `SFRP_AUTH_OIDC_CLIENT_SECRET` - OAuth2 client secret
-- `SFRP_AUTH_OIDC_REDIRECT_URL` - Redirect URL override
-- `SFRP_AUTH_OIDC_SCOPES` - Comma-separated scopes
-- `SFRP_AUTH_OIDC_ALLOWED_GROUPS` - Comma-separated groups allowed to log in
-- `SFRP_AUTH_OIDC_GROUPS_CLAIM` - Name of the ID-token claim carrying groups (default: `groups`)
-- `SFRP_AUTH_OIDC_SESSION_TTL` - Session lifetime (Go duration, e.g. `12h`)
-- `SFRP_AUTH_OIDC_SECURE_COOKIE` - Mark the session cookie Secure (true/false)
+- `SRFR_AUTH_OIDC_ISSUER_URL` - IdP issuer URL
+- `SRFR_AUTH_OIDC_CLIENT_ID` - OAuth2 client ID
+- `SRFR_AUTH_OIDC_CLIENT_SECRET` - OAuth2 client secret
+- `SRFR_AUTH_OIDC_REDIRECT_URL` - Redirect URL override
+- `SRFR_AUTH_OIDC_SCOPES` - Comma-separated scopes
+- `SRFR_AUTH_OIDC_ALLOWED_GROUPS` - Comma-separated groups allowed to log in
+- `SRFR_AUTH_OIDC_GROUPS_CLAIM` - Name of the ID-token claim carrying groups (default: `groups`)
+- `SRFR_AUTH_OIDC_SESSION_TTL` - Session lifetime (Go duration, e.g. `12h`)
+- `SRFR_AUTH_OIDC_SECURE_COOKIE` - Mark the session cookie Secure (true/false)
 
 See [Authentication](authentication.md#oidc-sso-login) for IdP client setup.
 
 ### Remote Node Configuration
 
-sfrp supports remote node deployments. Configure remote nodes to deploy instances on remote hosts and manage them centrally.
+srfr supports remote node deployments. Configure remote nodes to deploy instances on remote hosts and manage them centrally.
 
 ```yaml
 local_node: "main"               # Name of the local node (default: "main")
@@ -399,4 +399,4 @@ nodes:                           # Node configuration map
   - `api_key`: Management API key for authenticating with the remote node
 
 **Environment Variables:**
-- `SFRP_LOCAL_NODE` - Name of the local node
+- `SRFR_LOCAL_NODE` - Name of the local node

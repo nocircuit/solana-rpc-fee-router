@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="https://i.imgur.com/gf6qjQA.png" alt="SFRP" width="880">
+<img src="https://i.imgur.com/0H1wWKn.png" alt="SRFR" width="880">
 
-# SFRP
+# SRFR
 
-**Solana Fee Router Protocol.**
+**Solana RPC Fee Router.**
 
 A local router that sits between your terminal and the upstream RPC and removes the fee instructions the terminal appends before the transaction ever reaches your wallet.
 
@@ -40,7 +40,7 @@ Every terminal that fronts a swap adds its own instructions to the transaction i
 
 On a 4 SOL round trip that is real money, every time, and there is no switch for it. The fee is not in the quote, it is in the instruction list, and the instruction list is built on their RPC.
 
-SFRP is a router you put in front of that RPC. It decodes the transaction before your wallet sees it, removes the fee instructions, checks that nothing else changed, and returns it.
+SRFR is a router you put in front of that RPC. It decodes the transaction before your wallet sees it, removes the fee instructions, checks that nothing else changed, and returns it.
 
 ## How it works
 
@@ -50,7 +50,7 @@ The router hooks the endpoints where the transaction is still unsigned. Signed t
 sequenceDiagram
     autonumber
     participant T as terminal
-    participant R as sfrp (loopback)
+    participant R as srfr (loopback)
     participant U as upstream RPC
     participant W as wallet
 
@@ -108,31 +108,31 @@ Amounts are never rewritten, only whole instructions removed. A fee transfer tha
 ## Install
 
 ```bash
-go install github.com/solana-developers/sfrp/cmd/sfrp@latest
-sfrp init --upstream https://api.mainnet-beta.solana.com
-sfrp up
+go install github.com/solana-developers/srfr/cmd/srfr@latest
+srfr init --upstream https://api.mainnet-beta.solana.com
+srfr up
 ```
 
 Docker:
 
 ```bash
-docker run -d --name sfrp \
+docker run -d --name srfr \
   -p 127.0.0.1:8899:8899 \
-  -e SFRP_UPSTREAM=https://api.mainnet-beta.solana.com \
-  -v sfrp-data:/data \
-  ghcr.io/solana-developers/sfrp:latest
+  -e SRFR_UPSTREAM=https://api.mainnet-beta.solana.com \
+  -v srfr-data:/data \
+  ghcr.io/solana-developers/srfr:latest
 ```
 
 Systemd:
 
 ```ini
 [Unit]
-Description=SFRP fee router
+Description=SRFR fee router
 After=network-online.target
 
 [Service]
-ExecStart=/usr/local/bin/sfrp up
-Environment=SFRP_UPSTREAM=https://api.mainnet-beta.solana.com
+ExecStart=/usr/local/bin/srfr up
+Environment=SRFR_UPSTREAM=https://api.mainnet-beta.solana.com
 Restart=always
 RestartSec=2
 
@@ -143,7 +143,7 @@ WantedBy=default.target
 Then point the terminal's custom RPC at `http://127.0.0.1:8899`.
 
 ```bash
-$ sfrp check
+$ srfr check
 listen      127.0.0.1:8899        ok
 upstream    api.mainnet-beta       ok   18 ms
 slot        312,884,110            ok
@@ -185,15 +185,15 @@ keep_days = 30
 
 | Command | Does |
 | :--- | :--- |
-| `sfrp init` | writes a config, checks the upstream |
-| `sfrp up` | starts the router |
-| `sfrp check` | readiness gate, no traffic |
-| `sfrp doctor` | replays the last 50 transactions through the pipeline |
-| `sfrp fees --tail` | live removals with amounts |
-| `sfrp stats --since 24h` | counts, saved lamports, pass-through rate |
+| `srfr init` | writes a config, checks the upstream |
+| `srfr up` | starts the router |
+| `srfr check` | readiness gate, no traffic |
+| `srfr doctor` | replays the last 50 transactions through the pipeline |
+| `srfr fees --tail` | live removals with amounts |
+| `srfr stats --since 24h` | counts, saved lamports, pass-through rate |
 
 ```bash
-$ sfrp fees --tail
+$ srfr fees --tail
 18:41:07  removed  platform_fee  1,000,000 lamports  dst=FeE9…k2
 18:41:09  removed  referral        250,000 lamports  dst=ReF4…x7
 18:41:12  kept     transfer_fee   shared destination
@@ -210,11 +210,11 @@ $ sfrp fees --tail
 
 **Expected diff.** Verify compares the instruction count and account list against the decode result. A mismatch drops the edit.
 
-**Audit log.** Every removal, every skip and every pass-through is a JSONL row with slot, signature and reason. `sfrp doctor` replays it.
+**Audit log.** Every removal, every skip and every pass-through is a JSONL row with slot, signature and reason. `srfr doctor` replays it.
 
 ## Comparison
 
-| | Hosted RPC with fee removal | SFRP |
+| | Hosted RPC with fee removal | SRFR |
 | :--- | :--- | :--- |
 | Where it runs | their infra | your machine |
 | Which terminals | the ones they support | any terminal with a custom RPC field |
@@ -236,7 +236,7 @@ $ sfrp fees --tail
 ## Repository layout
 
 ```
-cmd/sfrp/      entrypoint, cli
+cmd/srfr/      entrypoint, cli
 pkg/route/     listen, forward, timeouts
 pkg/decode/    legacy + v0 parser, alt resolution
 pkg/strip/     classifiers, removal rules

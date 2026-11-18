@@ -3,11 +3,11 @@ package main
 import (
 	"context"
 	"fmt"
-	"sfrp/pkg/config"
-	"sfrp/pkg/database"
-	"sfrp/pkg/manager"
-	"sfrp/pkg/models"
-	"sfrp/pkg/server"
+	"srfr/pkg/config"
+	"srfr/pkg/database"
+	"srfr/pkg/manager"
+	"srfr/pkg/models"
+	"srfr/pkg/server"
 	"log"
 	"net/http"
 	"os"
@@ -21,9 +21,9 @@ var version string = "unknown"
 var commitHash string = "unknown"
 var buildTime string = "unknown"
 
-// @title sfrp API
+// @title srfr API
 // @version 1.0
-// @description sfrp is a control server for managing Llama Server instances.
+// @description srfr is a control server for managing Llama Server instances.
 // @license.name MIT License
 // @license.url https://opensource.org/license/mit/
 // @basePath /api/v1
@@ -34,13 +34,13 @@ func main() {
 
 	// --version flag to print the version
 	if len(os.Args) > 1 && os.Args[1] == "--version" {
-		fmt.Printf("sfrp version: %s\n", version)
+		fmt.Printf("srfr version: %s\n", version)
 		fmt.Printf("Commit hash: %s\n", commitHash)
 		fmt.Printf("Build time: %s\n", buildTime)
 		return
 	}
 
-	configPath := os.Getenv("SFRP_CONFIG_PATH")
+	configPath := os.Getenv("SRFR_CONFIG_PATH")
 	cfg, err := config.LoadConfig(configPath)
 	if err != nil {
 		log.Printf("Error loading config: %v\nUsing default configuration.", err)
@@ -111,7 +111,7 @@ func main() {
 	}
 
 	go func() {
-		log.Printf("SFRP server listening on %s:%d", cfg.Server.Host, cfg.Server.Port)
+		log.Printf("SRFR server listening on %s:%d", cfg.Server.Host, cfg.Server.Port)
 		if err := server.ListenAndServe(); err != nil && err != http.ErrServerClosed {
 			log.Printf("Error starting server: %v\n", err)
 		}
@@ -142,5 +142,5 @@ func main() {
 		log.Printf("Error closing database: %v\n", err)
 	}
 
-	log.Println("Exiting sfrp.")
+	log.Println("Exiting srfr.")
 }

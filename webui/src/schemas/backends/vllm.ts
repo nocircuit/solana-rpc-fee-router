@@ -2,7 +2,7 @@ import { z } from 'zod'
 
 // Define the vLLM backend options schema
 export const VllmBackendOptionsSchema = z.object({
-  // Basic connection options (auto-assigned by sfrp)
+  // Basic connection options (auto-assigned by srfr)
   host: z.string().optional(),
   port: z.number().optional(),
 

@@ -9,9 +9,9 @@ import (
 	"testing"
 	"time"
 
-	"sfrp/pkg/config"
-	"sfrp/pkg/models"
-	"sfrp/pkg/server"
+	"srfr/pkg/config"
+	"srfr/pkg/models"
+	"srfr/pkg/server"
 )
 
 // newModelsTestHandler wires a real manager, temp cache, and dead HF endpoint.

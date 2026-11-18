@@ -2,10 +2,10 @@ package instance_test
 
 import (
 	"encoding/json"
-	"sfrp/pkg/backends"
-	"sfrp/pkg/config"
-	"sfrp/pkg/instance"
-	"sfrp/pkg/testutil"
+	"srfr/pkg/backends"
+	"srfr/pkg/config"
+	"srfr/pkg/instance"
+	"srfr/pkg/testutil"
 	"os"
 	"testing"
 	"time"
