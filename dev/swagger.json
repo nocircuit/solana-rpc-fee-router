@@ -1,8 +1,8 @@
 {
     "swagger": "2.0",
     "info": {
-        "description": "sfrp is a control server for managing Llama Server instances.",
-        "title": "sfrp API",
+        "description": "srfr is a control server for managing Llama Server instances.",
+        "title": "srfr API",
         "contact": {},
         "license": {
             "name": "MIT License",
@@ -1672,11 +1672,11 @@
                         "ApiKeyAuth": []
                     }
                 ],
-                "description": "Returns the version of the sfrp command",
+                "description": "Returns the version of the srfr command",
                 "tags": [
                     "System"
                 ],
-                "summary": "Get sfrp version",
+                "summary": "Get srfr version",
                 "responses": {
                     "200": {
                         "description": "Version information",
@@ -2345,7 +2345,7 @@
                     "type": "string"
                 },
                 "data_dir": {
-                    "description": "Directory where all sfrp data will be stored (database, instances, logs, etc.)",
+                    "description": "Directory where all srfr data will be stored (database, instances, logs, etc.)",
                     "type": "string"
                 },
                 "database": {
@@ -2621,7 +2621,7 @@
                     "type": "string"
                 },
                 "issuer_url": {
-                    "description": "Issuer URL of the IdP, e.g. https://authentik.example/application/o/sfrp/",
+                    "description": "Issuer URL of the IdP, e.g. https://authentik.example/application/o/srfr/",
                     "type": "string"
                 },
                 "redirect_url": {
